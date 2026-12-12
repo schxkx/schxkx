@@ -41,3 +41,9 @@ I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent vi
 <p align="center">
   <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=schxkx&amp;bg_color=0d1117&amp;color=c9d1d9&amp;line=8b949e&amp;point=f0f6fc&amp;area=true&amp;hide_border=true" alt="GitHub contribution activity for schxkx">
 </p>
+
+<h2 align="center">Contribution Snake</h2>
+
+<p align="center">
+  <img src="./assets/contribution-snake.svg" width="100%" alt="Animated snake based on the real GitHub contribution calendar">
+</p>
