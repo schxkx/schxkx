@@ -2,7 +2,7 @@
   <img src="./assets/banner.svg" width="100%" alt="Two hands reaching across a terminal">
   <h1>Hi 👋, I'm Schoko</h1>
   <h3>Android Modding &amp; UI Design</h3>
-  <p><code>Just Code nig</code></p>
+  <p><img src="./assets/typing.svg" width="460" alt="Just Code nig"></p>
   <p>Custom messaging clients, clean interfaces and thoughtful design.</p>
 </div>
 
