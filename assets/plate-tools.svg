@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="82" viewBox="0 0 1000 82"><title>What I work with</title><rect x="1" y="12" width="998" height="58" rx="4" fill="#12161c" stroke="#424850"/><path d="M22 24V58M978 24V58" stroke="#808995" stroke-width="1"/><text x="38" y="45" font-family="monospace" font-size="12" letter-spacing="2" fill="#9da5af">02 /</text><text x="500" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#f1f3f5">What I work with</text><text x="959" y="45" text-anchor="end" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#9da5af">TOOLS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="104" viewBox="0 0 920 104" role="img" aria-label="What I Work With">
+  <text x="460.0" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="6" fill="#C1121F">THE TOOLKIT</text>
+  <text x="460.0" y="78" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#E8E1D5">What I Work With</text>
+  <line x1="0" y1="66" x2="247.60000000000002" y2="66" stroke="#E8E1D5" stroke-opacity="0.16"/>
+  <line x1="672.4" y1="66" x2="920" y2="66" stroke="#E8E1D5" stroke-opacity="0.16"/>
+  <path d="M256.6 61.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="#C1121F"/>
+  <path d="M663.4 61.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="#C1121F"/>
+</svg>

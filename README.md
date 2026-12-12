@@ -1,8 +1,6 @@
-<!-- SCHOKO — Profile README / monochrome editorial layout -->
+<!-- Layout and graphics adapted from revolover00/revolover00 (MIT; see LICENSE). -->
 <div align="center">
-  <img src="assets/banner.svg" width="100%" alt="Schoko — monochrome animated hands and terminal"/>
-  <h1>Schoko</h1>
-  <p>Android Modding &amp; UI Design</p>
+  <img src="assets/banner.jpg" width="100%" alt="Schoko — profile banner"/>
 </div>
 
 <br/>
@@ -11,23 +9,21 @@
   <img src="assets/plate-who.svg" width="100%" alt="Who am I"/>
 </div>
 
-<img align="right" src="assets/astronaut.svg" width="300" alt="Animated monochrome pixel astronaut"/>
+<img align="right" src="assets/jane-teacup.webp" width="380" alt="Patrick Jane with a teacup"/>
 
-**Android modding, messaging clients and interface design.**
+**Schoko — Android modding and UI design.**
 
 I worked on WhatsApp mods in **2018–2019**.
 
-Today, my projects focus on Telegram-based Android clients, custom features and interface design.
+Today, I work on Telegram-based Android client modifications, custom features and interface design.
 
-I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent visual design. I like software that looks good without getting in the way.
+I'm interested in clean interfaces, dark themes and Liquid Glass. I enjoy customizing how messaging apps look and work.
 
 <br clear="all"/>
 
 <img src="assets/scribble-divider.svg" width="100%" alt=""/>
 
-<div align="center">
-  <img src="assets/typing.svg" width="460" alt="Just Code nig"/>
-</div>
+<img src="assets/quote.svg" width="100%" alt="Just Code nig"/>
 
 <br/>
 
@@ -36,7 +32,7 @@ I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent vi
 </div>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,androidstudio,gradle,git,github,githubactions&amp;theme=dark&amp;perline=6" alt="Technologies used in my projects: Java, Android Studio, Gradle, Git, GitHub and GitHub Actions"/>
+  <img src="https://skillicons.dev/icons?i=java,androidstudio,gradle,git,github,githubactions&amp;theme=dark&amp;perline=6" alt="Technologies used in my projects"/>
 </p>
 
 <div align="center">
@@ -44,8 +40,7 @@ I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent vi
 </div>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=schxkx&amp;bg_color=0d1117&amp;color=c9d1d9&amp;line=8b949e&amp;point=f0f6fc&amp;area=true&amp;hide_border=true" alt="GitHub contribution activity"/>
-  <img width="100%" src="assets/contribution-snake.svg" alt="Animated snake based on the real GitHub contribution calendar"/>
+  <img width="100%" src="assets/contrib.svg" alt="Contribution activity"/>
 </p>
 
 <div align="center">
@@ -53,13 +48,16 @@ I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent vi
 </div>
 
 <p align="center">
-  <img width="85%" src="https://streak-stats.demolab.com?user=schxkx&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0D1117&amp;ring=8B949E&amp;fire=C9D1D9&amp;currStreakLabel=C9D1D9" alt="GitHub contribution streak statistics"/>
+  <img width="100%" src="assets/stats.svg" alt="GitHub statistics"/>
 </p>
 
 <img src="assets/scribble-divider.svg" width="100%" alt=""/>
 
 <div align="center">
   <img src="assets/plate-links.svg" width="100%" alt="Find me"/>
+</div>
+
+<div align="center">
   <img src="assets/scribble-arrow.svg" width="240" alt=""/>
 </div>
 
@@ -69,10 +67,10 @@ I'm interested in dark interfaces, Liquid Glass, clean layouts and consistent vi
 
 <br/><br/>
 
-<img src="assets/astronaut.svg" width="100" alt=""/>
+<img src="assets/pixel-me.webp" width="120" alt="Pixel art of Patrick Jane"/>
 
 <br/>
 
-<sub>© Schoko · schxkx</sub>
+<sub>Schoko · schxkx</sub>
 
 </div>
