@@ -1,0 +1,11 @@
+# Local secrets and authentication overrides
+.env
+.env.*
+!.env.example
+
+# Optional local tooling
+node_modules/
+coverage/
+
+# Temporary generated SVG files
+assets/.*.tmp
