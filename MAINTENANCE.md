@@ -10,10 +10,10 @@ To refresh manually, open **Actions → Refresh profile stats → Run workflow**
 
 ## Local development
 
-Use Node.js 20 (the version used by CI). The contribution geometry tests require no third-party packages:
+Use Node.js 20 (the version used by CI). The profile tests require no third-party packages:
 
 ```sh
-node --test scripts/contribution-graph.test.mjs
+node --test scripts/*.test.mjs
 ```
 
 For an authenticated local refresh, sign in with GitHub CLI and run:
