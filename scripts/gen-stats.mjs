@@ -12,6 +12,7 @@ import { requestGraphQL } from './github-graphql.mjs';
 import { parseProfileData } from './profile-data.mjs';
 import { collectRepositoryNodes } from './repository-pages.mjs';
 import { currentStreak } from './contribution-streak.mjs';
+import { contributionMonthLabels } from './contribution-months.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -85,14 +86,7 @@ const { days: graphDays, x, y, line, area } = buildContributionGeometry(days, {
   padL, padT, plotW, plotH,
 });
 
-const months = [];
-let lastMonth = -1;
-graphDays.forEach((d, i) => {
-  const date = new Date(d.date + 'T00:00:00Z');
-  if (Number.isNaN(date.getTime())) return;
-  const m = date.getUTCMonth();
-  if (m !== lastMonth) { months.push({ i, label: date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase() }); lastMonth = m; }
-});
+const months = contributionMonthLabels(graphDays);
 
 const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height="${GH}" viewBox="0 0 ${GW} ${GH}" role="img" aria-label="Contribution activity">
   <title>Contribution activity — ${fmt(total)} in the last year</title>
