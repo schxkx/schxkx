@@ -1,3 +1,5 @@
+import { isCalendarDate } from './calendar-date.mjs';
+
 /**
  * Build SVG path geometry for a contribution series.
  * Empty and single-day responses are valid edge cases: both retain a finite x range.
@@ -10,8 +12,8 @@ export function buildContributionGeometry(days, { padL, padT, plotW, plotH }) {
     ? days.filter(
         (day) =>
           day &&
-          typeof day.date === "string" &&
-          Number.isFinite(day.contributionCount) &&
+          isCalendarDate(day.date) &&
+          Number.isSafeInteger(day.contributionCount) &&
           day.contributionCount >= 0,
       )
     : [];

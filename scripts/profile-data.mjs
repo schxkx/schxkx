@@ -1,3 +1,5 @@
+import { isCalendarDate } from './calendar-date.mjs';
+
 const count = (value, label) => {
   if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Invalid GitHub count: ${label}`);
   return value;
@@ -12,7 +14,7 @@ export function parseProfileData(user) {
   const calendar = user.contributionsCollection?.contributionCalendar;
   const days = list(calendar?.weeks, 'contribution weeks').flatMap((week) =>
     list(week?.contributionDays, 'contribution days').map((day) => {
-      if (typeof day?.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day.date)) throw new Error('Invalid contribution date');
+      if (!isCalendarDate(day?.date)) throw new Error('Invalid contribution date');
       return { date: day.date, contributionCount: count(day.contributionCount, 'day contributions') };
     }),
   );
