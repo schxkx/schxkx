@@ -4,7 +4,6 @@
  * Usage:  GITHUB_TOKEN=xxx node scripts/gen-stats.mjs [login]
  * Local:  GITHUB_TOKEN=$(gh auth token) node scripts/gen-stats.mjs
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildContributionGeometry } from './contribution-graph.mjs';
@@ -13,6 +12,7 @@ import { parseProfileData } from './profile-data.mjs';
 import { collectRepositoryNodes } from './repository-pages.mjs';
 import { currentStreak } from './contribution-streak.mjs';
 import { contributionMonthLabels } from './contribution-months.mjs';
+import { writeAssetIfChanged } from './write-asset.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -109,6 +109,6 @@ const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height
 </svg>`;
 
 const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
-fs.writeFileSync(path.join(out, 'stats.svg'), statsSvg);
-fs.writeFileSync(path.join(out, 'contrib.svg'), contribSvg);
+writeAssetIfChanged(path.join(out, 'stats.svg'), statsSvg);
+writeAssetIfChanged(path.join(out, 'contrib.svg'), contribSvg);
 console.log(`stats.svg + contrib.svg written — ${fmt(total)} contributions, ${stars} stars, ${repos} repos, ${followers} followers, streak ${streak}d`);
