@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildContributionGeometry } from './contribution-graph.mjs';
+import { requestGraphQL } from './github-graphql.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -37,15 +38,8 @@ query($login: String!) {
   }
 }`;
 
-const res = await fetch('https://api.github.com/graphql', {
-  method: 'POST',
-  headers: { Authorization: `bearer ${TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'profile-readme' },
-  body: JSON.stringify({ query, variables: { login: LOGIN } }),
-});
-if (!res.ok) { console.error('API error', res.status, await res.text()); process.exit(1); }
-const payload = await res.json();
-if (payload.errors) console.error(JSON.stringify(payload.errors));
-const user = payload.data?.user;
+const data = await requestGraphQL({ token: TOKEN, query, variables: { login: LOGIN } });
+const user = data.user;
 if (!user) { console.error('user not found'); process.exit(1); }
 
 const days = user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
