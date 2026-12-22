@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildContributionGeometry } from './contribution-graph.mjs';
 import { requestGraphQL } from './github-graphql.mjs';
+import { parseProfileData } from './profile-data.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -39,14 +40,7 @@ query($login: String!) {
 }`;
 
 const data = await requestGraphQL({ token: TOKEN, query, variables: { login: LOGIN } });
-const user = data.user;
-if (!user) { console.error('user not found'); process.exit(1); }
-
-const days = user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
-const total = user.contributionsCollection.contributionCalendar.totalContributions;
-const stars = user.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0);
-const repos = user.repositories.totalCount;
-const followers = user.followers.totalCount;
+const { days, total, stars, repos, followers } = parseProfileData(data.user);
 
 // current streak
 let streak = 0;
