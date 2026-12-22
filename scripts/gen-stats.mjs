@@ -11,6 +11,7 @@ import { buildContributionGeometry } from './contribution-graph.mjs';
 import { requestGraphQL } from './github-graphql.mjs';
 import { parseProfileData } from './profile-data.mjs';
 import { collectRepositoryNodes } from './repository-pages.mjs';
+import { currentStreak } from './contribution-streak.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -48,13 +49,7 @@ const nodes = await collectRepositoryNodes(user.repositories, LOGIN, (request) =
 if (nodes.length !== user.repositories.totalCount) throw new Error('Repository count changed during refresh; retry');
 const { days, total, stars, repos, followers } = parseProfileData({ ...user, repositories: { ...user.repositories, nodes } });
 
-// current streak
-let streak = 0;
-for (let i = days.length - 1; i >= 0; i--) {
-  if (days[i].contributionCount > 0) streak++;
-  else if (i === days.length - 1) continue; // today may be 0
-  else break;
-}
+const streak = currentStreak(days);
 
 const fmt = (n) => n.toLocaleString('en-US');
 const stamp = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
