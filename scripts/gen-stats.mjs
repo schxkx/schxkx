@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { buildContributionGeometry } from './contribution-graph.mjs';
 import { requestGraphQL } from './github-graphql.mjs';
 import { parseProfileData } from './profile-data.mjs';
+import { collectRepositoryNodes } from './repository-pages.mjs';
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || 'schxkx';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -23,9 +24,10 @@ const query = `
 query($login: String!) {
   user(login: $login) {
     followers { totalCount }
-    repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100, orderBy: {field: STARGAZERS, direction: DESC}) {
+    repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100, orderBy: {field: NAME, direction: ASC}) {
       totalCount
-      nodes { stargazerCount }
+      nodes { stargazerCount nameWithOwner }
+      pageInfo { hasNextPage endCursor }
     }
     contributionsCollection {
       totalCommitContributions
@@ -40,7 +42,11 @@ query($login: String!) {
 }`;
 
 const data = await requestGraphQL({ token: TOKEN, query, variables: { login: LOGIN } });
-const { days, total, stars, repos, followers } = parseProfileData(data.user);
+const user = data.user;
+if (!user) throw new Error('GitHub user not found');
+const nodes = await collectRepositoryNodes(user.repositories, LOGIN, (request) => requestGraphQL({ ...request, token: TOKEN }));
+if (nodes.length !== user.repositories.totalCount) throw new Error('Repository count changed during refresh; retry');
+const { days, total, stars, repos, followers } = parseProfileData({ ...user, repositories: { ...user.repositories, nodes } });
 
 // current streak
 let streak = 0;
