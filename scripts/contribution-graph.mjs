@@ -8,6 +8,9 @@ import { isCalendarDate } from './calendar-date.mjs';
  * @param {{ padL: number, padT: number, plotW: number, plotH: number }} bounds
  */
 export function buildContributionGeometry(days, { padL, padT, plotW, plotH }) {
+  if (![padL, padT, plotW, plotH, padL + plotW, padT + plotH].every(Number.isFinite) || plotW <= 0 || plotH <= 0) {
+    throw new RangeError('Contribution plot bounds must be finite and have positive dimensions');
+  }
   const validDays = Array.isArray(days)
     ? days.filter(
         (day) =>

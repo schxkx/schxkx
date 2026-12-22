@@ -70,3 +70,9 @@ test('non-array input produces an empty-data placeholder', () => {
     assert.doesNotMatch(graph.area, /NaN|Infinity/);
   }
 });
+
+test('invalid dimensions are rejected instead of emitting NaN or Infinity paths', () => {
+  for (const invalid of [{ plotW: 0 }, { plotH: -1 }, { padL: NaN }, { padT: Infinity }]) {
+    assert.throws(() => buildContributionGeometry([], { ...bounds, ...invalid }), /plot bounds must be finite/);
+  }
+});
