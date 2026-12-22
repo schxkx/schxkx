@@ -32,3 +32,41 @@ test('multiple days span the available plot width', () => {
   assert.equal(graph.x(2), 896);
   assert.match(graph.line, /L896\.0 66\.0$/);
 });
+
+test('invalid input entries are ignored without changing the order of valid days', () => {
+  const valid = [
+    { date: '2026-11-18', contributionCount: 0 },
+    { date: '2026-11-20', contributionCount: 3 },
+  ];
+  const graph = buildContributionGeometry(
+    [null, valid[0], { date: '2026-11-19', contributionCount: -1 },
+      { date: '2026-11-19', contributionCount: Infinity },
+      { date: '2026-11-19', contributionCount: '2' },
+      { contributionCount: 1 }, valid[1]],
+    bounds,
+  );
+  assert.deepEqual(graph.days, valid);
+  assert.equal(graph.max, 3);
+  assert.equal(graph.line, 'M40.0 220.0 L896.0 66.0');
+});
+
+test('zero-only contributions stay on the baseline and produce a finite closed area', () => {
+  const graph = buildContributionGeometry(
+    [
+      { date: '2026-11-18', contributionCount: 0 },
+      { date: '2026-11-19', contributionCount: 0 },
+    ],
+    bounds,
+  );
+  assert.equal(graph.max, 1);
+  assert.equal(graph.line, 'M40.0 220.0 L896.0 220.0');
+  assert.equal(graph.area, 'M40.0 220.0 L896.0 220.0 L896.0 220 L40 220 Z');
+});
+
+test('non-array input produces an empty-data placeholder', () => {
+  for (const input of [null, undefined, {}, 'invalid']) {
+    const graph = buildContributionGeometry(input, bounds);
+    assert.deepEqual(graph.days, [{ date: '', contributionCount: 0 }]);
+    assert.doesNotMatch(graph.area, /NaN|Infinity/);
+  }
+});
