@@ -2,7 +2,7 @@ name: Refresh profile stats
 
 on:
   schedule:
-    # every 5 hours: 00:00, 05:00, 10:00, 15:00, 20:00 UTC
+    # Daily at 00:00, 05:00, 10:00, 15:00 and 20:00 UTC.
     - cron: "0 */5 * * *"
   workflow_dispatch:
   push:
@@ -37,8 +37,7 @@ jobs:
       - name: Regenerate stats + contribution graph
         run: node scripts/gen-stats.mjs
         env:
-          # Uses your own PAT if you add one as STATS_TOKEN (optional),
-          # otherwise the built-in token — which is enough for public data.
+          # Use the built-in token; no separate personal token is configured.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: schxkx
 
