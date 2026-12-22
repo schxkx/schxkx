@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildContributionGeometry } from './contribution-graph.mjs';
+import { buildContributionGeometry, contributionAxisTicks } from './contribution-graph.mjs';
 
 const bounds = { padL: 40, padT: 66, plotW: 856, plotH: 154 };
 
@@ -75,4 +75,12 @@ test('invalid dimensions are rejected instead of emitting NaN or Infinity paths'
   for (const invalid of [{ plotW: 0 }, { plotH: -1 }, { padL: NaN }, { padT: Infinity }]) {
     assert.throws(() => buildContributionGeometry([], { ...bounds, ...invalid }), /plot bounds must be finite/);
   }
+});
+
+test('contribution axis uses unique integer ticks across small and large ranges', () => {
+  assert.deepEqual(contributionAxisTicks(1), [0, 1]);
+  assert.deepEqual(contributionAxisTicks(3), [0, 1, 2, 3]);
+  assert.deepEqual(contributionAxisTicks(10), [0, 3, 5, 8, 10]);
+  assert.deepEqual(contributionAxisTicks(10000), [0, 2500, 5000, 7500, 10000]);
+  assert.throws(() => contributionAxisTicks(0), RangeError);
 });

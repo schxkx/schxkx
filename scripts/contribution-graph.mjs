@@ -32,3 +32,11 @@ export function buildContributionGeometry(days, { padL, padT, plotW, plotH }) {
 
   return { days: graphDays, max, x, y, line, area };
 }
+
+/** Return at most five integer grid values on the original data scale. */
+export function contributionAxisTicks(max) {
+  if (!Number.isSafeInteger(max) || max < 1) {
+    throw new RangeError('Contribution axis maximum must be a positive safe integer');
+  }
+  return [...new Set([0, 1, 2, 3, 4].map((step) => Math.round(max * (step / 4))))];
+}
