@@ -19,3 +19,11 @@ test('empty contribution arrays produce finite SVG paths', () => {
   assert.match(assets.contribSvg, /0 IN THE LAST YEAR/);
   assert.doesNotMatch(assets.contribSvg, /NaN|Infinity/);
 });
+
+test('standalone SVGs provide accessible text descriptions of the displayed data', () => {
+  const { statsSvg, contribSvg } = renderProfileAssets(fixture, date);
+  assert.match(statsSvg, /aria-labelledby="stats-title stats-description"/);
+  assert.match(statsSvg, /<desc id="stats-description">5 contributions; current streak 2 days; 3 public repositories; 7 stars; 1 followers\.<\/desc>/);
+  assert.match(contribSvg, /aria-labelledby="graph-title graph-description"/);
+  assert.match(contribSvg, /Current streak: 2 days\./);
+});

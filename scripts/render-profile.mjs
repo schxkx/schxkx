@@ -19,8 +19,9 @@ const cells = [
 ];
 
 const SW = 920, SH = 168, cw = SW / cells.length;
-const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="GitHub statistics">
-  <title>GitHub statistics</title>
+const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}" role="img" aria-labelledby="stats-title stats-description">
+  <title id="stats-title">GitHub statistics</title>
+  <desc id="stats-description">${fmt(total)} contributions; current streak ${fmt(streak)} days; ${fmt(repos)} public repositories; ${fmt(stars)} stars; ${fmt(followers)} followers.</desc>
   <rect x="0.5" y="0.5" width="${SW - 1}" height="${SH - 1}" fill="${BG}" stroke="${LINE}"/>
   ${cells.map((c, i) => `
   <g>
@@ -42,8 +43,9 @@ const { days: graphDays, x, y, line, area } = buildContributionGeometry(days, {
 
 const months = contributionMonthLabels(graphDays);
 
-const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height="${GH}" viewBox="0 0 ${GW} ${GH}" role="img" aria-label="Contribution activity">
-  <title>Contribution activity — ${fmt(total)} in the last year</title>
+const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height="${GH}" viewBox="0 0 ${GW} ${GH}" role="img" aria-labelledby="graph-title graph-description">
+  <title id="graph-title">Contribution activity — ${fmt(total)} in the last year</title>
+  <desc id="graph-description">Daily contribution counts over the calendar year. Current streak: ${fmt(streak)} days.</desc>
   <defs>
     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${RED}" stop-opacity="0.38"/>
